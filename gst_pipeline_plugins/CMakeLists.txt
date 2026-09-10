@@ -19,6 +19,8 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+# ament_auto_depend_on_packages() replaces ament_target_dependencies(), removed in Lyrical
+find_package(ament_cmake_auto REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(gst_pipeline REQUIRED)
@@ -76,18 +78,19 @@ add_library(${PROJECT_NAME} SHARED
 
 target_link_libraries(${PROJECT_NAME} ${GST_LIBRARIES})
 
-ament_target_dependencies(${PROJECT_NAME}
-  gst_pipeline
-  gst_bridge
-  pluginlib
-  rcl
-  rclcpp
-  std_msgs
-  std_srvs
-  sensor_msgs
-  gst_msgs
-  GSTREAMER
-  GST_RTP
+ament_auto_depend_on_packages(${PROJECT_NAME}
+  PACKAGES
+    gst_pipeline
+    gst_bridge
+    pluginlib
+    rcl
+    rclcpp
+    std_msgs
+    std_srvs
+    sensor_msgs
+    gst_msgs
+    GSTREAMER
+    GST_RTP
 )
 
 pluginlib_export_plugin_description_file(gst_pipeline plugins.xml)

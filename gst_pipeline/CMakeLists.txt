@@ -18,6 +18,8 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+# ament_auto_depend_on_packages() replaces ament_target_dependencies(), removed in Lyrical
+find_package(ament_cmake_auto REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(gst_bridge REQUIRED)
@@ -60,14 +62,15 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 
-ament_target_dependencies(gst_pipeline
-  gst_bridge
-  pluginlib
-  rcl
-  rclcpp
-  rclcpp_components
-  sensor_msgs
-  GSTREAMER
+ament_auto_depend_on_packages(gst_pipeline
+  PACKAGES
+    gst_bridge
+    pluginlib
+    rcl
+    rclcpp
+    rclcpp_components
+    sensor_msgs
+    GSTREAMER
 )
 
 rclcpp_components_register_node(
@@ -90,14 +93,15 @@ if(BUILD_TESTING)
 
   target_include_directories(${PROJECT_NAME}_test PRIVATE include src)
   target_link_libraries(${PROJECT_NAME}_test gst_pipeline)
-  ament_target_dependencies(${PROJECT_NAME}_test
-    gst_bridge
-    pluginlib
-    rcl
-    rclcpp
-    sensor_msgs
-    GSTREAMER
-    osrf_testing_tools_cpp
+  ament_auto_depend_on_packages(${PROJECT_NAME}_test
+    PACKAGES
+      gst_bridge
+      pluginlib
+      rcl
+      rclcpp
+      sensor_msgs
+      GSTREAMER
+      osrf_testing_tools_cpp
   )
 
 endif()
