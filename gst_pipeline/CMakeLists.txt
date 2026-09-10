@@ -28,8 +28,6 @@ find_package(cv_bridge REQUIRED)
 find_package(class_loader REQUIRED)
 find_package(pluginlib REQUIRED)
 
-find_package(tinyxml2_vendor REQUIRED)
-find_package(TinyXML2 REQUIRED)  # provided by tinyxml2 upstream, or tinyxml2_vendor
 
 # Thanks clydemcqueen for gscam2
 # Gstreamer doesn't provide CMake files
