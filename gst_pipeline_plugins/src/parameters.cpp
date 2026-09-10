@@ -45,9 +45,9 @@ class node_interfaces_node_t_getter_shim {
   public:
   node_interfaces_node_t_getter_shim(std::shared_ptr<gst_bridge::node_interface_collection> node_if):node_if_(node_if){}
   rclcpp::node_interfaces::NodeTopicsInterface::SharedPtr
-  get_node_topics_interface(){return node_if_->topics;}
+  get_node_topics_interface() const {return node_if_->topics;}
   rclcpp::node_interfaces::NodeBaseInterface::SharedPtr
-  get_node_base_interface(){return node_if_->base;}
+  get_node_base_interface() const {return node_if_->base;}
   std::shared_ptr<gst_bridge::node_interface_collection> node_if_;
 };
 
