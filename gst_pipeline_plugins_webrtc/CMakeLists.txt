@@ -18,6 +18,8 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+# ament_auto_depend_on_packages() replaces ament_target_dependencies(), removed in Lyrical
+find_package(ament_cmake_auto REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(gst_bridge REQUIRED)
@@ -69,21 +71,22 @@ target_link_libraries(${PROJECT_NAME} json-glib-1.0 gio-2.0 gobject-2.0 glib-2.0
 target_link_libraries(${PROJECT_NAME} gstsdp-1.0 gobject-2.0 glib-2.0)
 target_link_libraries(${PROJECT_NAME} gstwebrtc-1.0 gstbase-1.0 gstreamer-1.0 gobject-2.0 glib-2.0)
 
-ament_target_dependencies(${PROJECT_NAME}
-  gst_pipeline
-  gst_bridge
-  pluginlib
-  rcl
-  rclcpp
-  std_msgs
-  std_srvs
-  sensor_msgs
-  gst_msgs
-  GSTREAMER
-  SOUP
-  JSONGLIB
-  GST_SDP
-  GST_WEBRTC
+ament_auto_depend_on_packages(${PROJECT_NAME}
+  PACKAGES
+    gst_pipeline
+    gst_bridge
+    pluginlib
+    rcl
+    rclcpp
+    std_msgs
+    std_srvs
+    sensor_msgs
+    gst_msgs
+    GSTREAMER
+    SOUP
+    JSONGLIB
+    GST_SDP
+    GST_WEBRTC
 )
 
 
